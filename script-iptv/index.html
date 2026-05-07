@@ -1,0 +1,370 @@
+# SITE COMPLETO — SCRIPT IPTV
+
+Salve o arquivo abaixo como `index.html` e abra no navegador.
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCRIPT IPTV</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0b0b0b;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 700;
+      color: #ff0000;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 25px;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 8%;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop') center/cover;
+    }
+
+    .hero-content h1 {
+      font-size: 70px;
+      margin-bottom: 20px;
+      color: #ff0000;
+    }
+
+    .hero-content p {
+      font-size: 22px;
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 30px;
+      color: #ddd;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      background: #ff0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #d80000;
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 60px;
+      color: #ff0000;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #141414;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: #ff0000;
+      box-shadow: 0 0 25px rgba(255,0,0,0.3);
+    }
+
+    .card h3 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      font-size: 42px;
+      color: #ff0000;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .card ul li {
+      margin: 12px 0;
+      color: #ccc;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .feature-box {
+      background: #141414;
+      padding: 35px;
+      border-radius: 18px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-8px);
+      background: #1d1d1d;
+    }
+
+    .feature-box h4 {
+      color: #ff0000;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .contact {
+      text-align: center;
+      background: #111;
+      border-radius: 25px;
+      padding: 60px 20px;
+    }
+
+    .contact p {
+      margin: 20px 0;
+      color: #ccc;
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      background: black;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .floating {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25d366;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      font-size: 30px;
+      color: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      z-index: 999;
+      transition: 0.3s;
+    }
+
+    .floating:hover {
+      transform: scale(1.1);
+    }
+
+    @media(max-width: 768px){
+      .hero-content h1 {
+        font-size: 45px;
+      }
+
+      .hero-content p {
+        font-size: 18px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SCRIPT IPTV</div>
+
+  <nav>
+    <a href="#planos">Planos</a>
+    <a href="#vantagens">Vantagens</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>SCRIPT IPTV</h1>
+
+    <p>
+      Filmes, séries, canais ao vivo, futebol, UFC e muito mais em alta qualidade.
+      Assista em qualquer dispositivo com estabilidade e suporte premium.
+    </p>
+
+    <a href="https://wa.me/5585984504628" class="btn">
+      TESTE GRÁTIS
+    </a>
+  </div>
+</section>
+
+<section id="planos">
+  <h2 class="section-title">PLANOS IPTV</h2>
+
+  <div class="plans">
+
+    <div class="card">
+      <h3>Mensal</h3>
+      <div class="price">R$25</div>
+
+      <ul>
+        <li>+1000 canais</li>
+        <li>Filmes e séries</li>
+        <li>Suporte premium</li>
+        <li>Qualidade HD/FULL HD</li>
+      </ul>
+
+      <a href="https://wa.me/5585984504628" class="btn">ASSINAR</a>
+    </div>
+
+    <div class="card">
+      <h3>Trimestral</h3>
+      <div class="price">R$65</div>
+
+      <ul>
+        <li>+1000 canais</li>
+        <li>Filmes e séries</li>
+        <li>Suporte premium</li>
+        <li>Melhor custo benefício</li>
+      </ul>
+
+      <a href="https://wa.me/5585984504628" class="btn">ASSINAR</a>
+    </div>
+
+    <div class="card">
+      <h3>Anual</h3>
+      <div class="price">R$199</div>
+
+      <ul>
+        <li>+1000 canais</li>
+        <li>Todos os conteúdos liberados</li>
+        <li>Suporte VIP</li>
+        <li>Economia máxima</li>
+      </ul>
+
+      <a href="https://wa.me/5585984504628" class="btn">ASSINAR</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="vantagens">
+  <h2 class="section-title">POR QUE ESCOLHER A SCRIPT IPTV?</h2>
+
+  <div class="features">
+
+    <div class="feature-box">
+      <h4>⚡ Ultra Rápido</h4>
+      <p>Servidores estáveis e transmissão sem travamentos.</p>
+    </div>
+
+    <div class="feature-box">
+      <h4>📺 Conteúdo Completo</h4>
+      <p>Filmes, séries, canais esportivos e muito mais.</p>
+    </div>
+
+    <div class="feature-box">
+      <h4>📱 Compatibilidade</h4>
+      <p>Smart TV, TV Box, celular, notebook e computador.</p>
+    </div>
+
+    <div class="feature-box">
+      <h4>🛠️ Suporte Premium</h4>
+      <p>Atendimento rápido para ajudar você sempre.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="contato">
+  <div class="contact">
+    <h2 class="section-title">ENTRE EM CONTATO</h2>
+
+    <p>
+      Faça seu teste grátis agora mesmo e tenha acesso ao melhor IPTV.
+    </p>
+
+    <a href="https://wa.me/5585984504628" class="btn">
+      FALAR NO WHATSAPP
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2026 SCRIPT IPTV - Todos os direitos reservados.
+</footer>
+
+<a class="floating" href="https://wa.me/5585984504628">
+  ☎
+</a>
+
+</body>
+</html>
